@@ -79,11 +79,21 @@ O proxy deve terminar o HTTPS e encaminhar tudo para a porta do Node, incluindo
 ```bash
 git pull
 npm ci --include=dev    # só se o package-lock.json mudou
+rm -rf .next/cache      # ver a nota abaixo
 npm run build
 # reiniciar o processo (Passenger: touch tmp/restart.txt)
 ```
 
-Alterações de conteúdo feitas no Studio aparecem sem novo deploy.
+### Conteúdo do Sanity e cache
+
+As páginas são geradas no build e guardam o conteúdo do Sanity em cache sem prazo. A
+atualização é feita pelo componente `<SanityLive />`: quando alguém publica no Studio,
+qualquer browser que tenha o site aberto nesse momento avisa o servidor e as páginas
+afetadas são regeneradas. Na prática, quem edita deve ter o site aberto noutro separador.
+
+Se uma alteração publicada não aparecer (ninguém tinha o site aberto, ou o servidor
+estava em baixo), a cache ficou com a versão antiga e um build normal reaproveita-a.
+Resolve-se com `rm -rf .next/cache && npm run build` e reinício.
 
 ## 4. Exemplo: como corre hoje no servidor de revisão
 
@@ -142,7 +152,8 @@ O conteúdo e o Studio (em `/studio`) usam o projeto Sanity `c1gufx1v`, dataset 
 2. **Token do servidor.** Em API → **Tokens**, criar um token «Editor» só para este
    servidor e pô-lo em `SANITY_API_WRITE_TOKEN`. Fica separado do token do servidor de
    revisão, para se poder revogar um sem partir o outro.
-3. **Webhooks.** Não há nenhum. O site atualiza-se sozinho quando o conteúdo muda.
+3. **Webhooks.** Não há nenhum. A atualização do conteúdo está descrita em «Conteúdo do
+   Sanity e cache».
 
 O Studio pede sempre login do Sanity para editar; só entra quem for membro do projeto.
 
@@ -192,7 +203,8 @@ servidor com o prefixo `[form]`.
 - [ ] Uma página partilhada no WhatsApp mostra a imagem de pré-visualização.
 - [ ] A grelha de clientes mostra Tipografia Santos, DIKOR e Printer Center, e o cabeçalho
       só tem «PT».
-- [ ] Um endereço antigo redireciona: `/grafica.html` responde 301 para `/areas/grafica`.
+- [ ] Um endereço antigo redireciona: `/grafica.html` responde 308 (permanente) para
+      `/areas/grafica`.
 - [ ] `scryptus1-caboverde.com` sem `www` redireciona para o `www`.
 
 ## Problemas conhecidos
@@ -204,4 +216,5 @@ servidor com o prefixo `[form]`.
 | Site no domínio final continua com `noindex` | `NEXT_PUBLIC_SITE_URL` mudou mas o build não foi repetido. |
 | Studio fica em branco ou não autentica | Falta a origem CORS com credenciais no Sanity. |
 | Formulário mostra erro de envio | Falta `SANITY_API_WRITE_TOKEN` e o email também não está configurado. |
+| Alteração publicada no Studio não aparece no site | Cache do build. Ver «Conteúdo do Sanity e cache». |
 | Pedido aparece no Studio mas não chega email | Falta uma das três variáveis de email, ou o domínio não está verificado na Resend. |
