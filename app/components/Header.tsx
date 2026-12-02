@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment, useState } from 'react';
 import { useLocale } from '../i18n/LanguageProvider';
-import { LOCALES } from '../i18n/translations';
+import { LOCALES_ATIVOS } from '../i18n/translations';
 import { Tx, useT } from '../i18n/Tx';
 import Logo from './Logo';
 
@@ -27,9 +27,15 @@ export default function Header() {
   const open = abertoEm === pathname;
   const setOpen = (valor: boolean) => setAbertoEm(valor ? pathname : null);
 
-  const idiomas = (
+  // Com um só idioma ativo não há nada para trocar: fica a etiqueta, sem botão.
+  const idiomas =
+    LOCALES_ATIVOS.length === 1 ? (
+      <span className="lang" aria-label={t('nav.idioma')}>
+        <span className="active">{LOCALES_ATIVOS[0].toUpperCase()}</span>
+      </span>
+    ) : (
     <span className="lang" role="group" aria-label={t('nav.idioma')}>
-      {LOCALES.map((l, i) => (
+      {LOCALES_ATIVOS.map((l, i) => (
         <Fragment key={l}>
           {i > 0 && <span aria-hidden="true">·</span>}
           <button

@@ -86,13 +86,15 @@ export const FOTOS_AREAS: Record<string, FotoLocal> = {
     largura: 2000,
     altura: 1324,
   },
-  // Fotografia fornecida pela cliente (Museu.jpg). Esteve retida até 13/11/2026
-  // por faltar confirmar a autoria; publicada a pedido da cliente (email de 12/11).
+  // Fotografia fornecida pela cliente (Museu.jpg). RETIDA: falta a cliente confirmar
+  // se é uma imagem licenciada ou de um projeto executado (nesse caso é precisa
+  // autorização escrita da entidade). Só passar a true com essa confirmação.
   museus: {
     src: '/img/areas/museus.jpg',
     alt: 'Sala de exposição com vitrinas iluminadas, mesas interativas e painel de cronologia',
     largura: 1368,
     altura: 912,
+    publicar: false,
   },
   'outras-areas': {
     src: '/img/areas/outras-areas.jpg',

@@ -43,3 +43,6 @@ scryptus-site.zip
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# pacotes de entrega gerados localmente
+scryptus-entrega-final.zip

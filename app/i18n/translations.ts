@@ -2,6 +2,13 @@ export const LOCALES = ['pt', 'en', 'fr'] as const
 export type Locale = (typeof LOCALES)[number]
 
 /**
+ * Idiomas disponíveis para quem visita o site. O EN e o FR ficam fora até as
+ * traduções estarem validadas pela cliente; para os reativar basta
+ * acrescentá-los aqui (os textos de interface já existem mais abaixo).
+ */
+export const LOCALES_ATIVOS: readonly Locale[] = ['pt']
+
+/**
  * Textos de interface (navegação, botões, etiquetas de formulário, títulos de
  * secção). O PT é a fonte da verdade.
  *

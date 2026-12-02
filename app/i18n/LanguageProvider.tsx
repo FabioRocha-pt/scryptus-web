@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react';
-import { LOCALES, type Locale } from './translations';
+import { LOCALES_ATIVOS, type Locale } from './translations';
 
 const STORAGE_KEY = 'scryptus-lang';
 
@@ -24,8 +24,10 @@ function subscribe(ouvinte: () => void) {
 function getSnapshot(): Locale {
   if (guardado) return guardado;
   const valor = window.localStorage.getItem(STORAGE_KEY);
+  // Só idiomas ativos: quem tinha EN ou FR guardado de uma visita anterior
+  // volta ao PT, em vez de ficar preso num idioma sem botão para sair.
   guardado =
-    valor && (LOCALES as readonly string[]).includes(valor) ? (valor as Locale) : 'pt';
+    valor && (LOCALES_ATIVOS as readonly string[]).includes(valor) ? (valor as Locale) : 'pt';
   return guardado;
 }
 

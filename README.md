@@ -1,7 +1,8 @@
 # Scryptus 1 — site institucional
 
 Site da Scryptus 1 (Praia, Cabo Verde), em Next.js 16 (App Router) com Sanity Studio integrado
-em `/studio`. Trilingue PT · EN · FR, com troca de idioma no cabeçalho.
+em `/studio`. Publicado só em português; a estrutura para EN e FR já existe e ativa-se em
+`LOCALES_ATIVOS` (`app/i18n/translations.ts`) quando houver traduções validadas.
 
 ## Arrancar
 
@@ -72,7 +73,7 @@ mostra uma mensagem de erro em vez de perder o pedido em silêncio.
 
 ## Deploy
 
-No VPS Hetzner + Plesk (extensão Node.js / Passenger): ver **`DEPLOY-PLESK.md`**.
+Requisitos, variáveis, DNS, Sanity, email e testes de aceitação: ver **`DEPLOY.md`**.
 O arranque é o `server.js`; testa-se localmente com `npm run build && npm run start:passenger`.
 
 ### Vercel (alternativa)
